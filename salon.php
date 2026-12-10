@@ -403,7 +403,7 @@ require __DIR__ . '/inc/sections.php';
 <?php include __DIR__ . '/inc/footer.php'; ?>
 
   <script src="assets/js/main.js?v=5" defer></script>
-  <script src="assets/js/cert-check.js?v=7" defer></script>
+  <script src="assets/js/cert-check.js?v=8" defer></script>
   <script src="assets/js/site-ux.js?v=4" defer></script>
   <script>
     (function () {

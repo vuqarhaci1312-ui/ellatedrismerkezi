@@ -40,8 +40,34 @@
   }
   function norm(s) { return String(s || '').toUpperCase().replace(/\s+/g, ''); }
 
+  /* Statik versiyada (məs. Vercel, PHP yoxdur) sertifikatlar certs.json faylından yoxlanılır */
+  function certKey(s) { return String(s || '').toUpperCase().replace(/[\s\u2010-\u2015._-]+/g, ''); }
+  var certCache = null;
+  function findCertStatic(code, done) {
+    function look() {
+      var k = certKey(code);
+      for (var i = 0; i < certCache.length; i++) {
+        if (certKey(certCache[i].code) === k) return done(null, { code: certCache[i].code, data: certCache[i] });
+      }
+      done(null, null);
+    }
+    if (certCache) return look();
+    var xhr = new XMLHttpRequest();
+    xhr.open('GET', 'certs.json');
+    xhr.timeout = 15000;
+    xhr.onload = function () {
+      var r = null;
+      try { r = JSON.parse(xhr.responseText); } catch (e) {}
+      if (xhr.status === 200 && r && r.length !== undefined) { certCache = r; look(); }
+      else done(new Error('server'));
+    };
+    xhr.onerror = xhr.ontimeout = function () { done(new Error('network')); };
+    xhr.send();
+  }
+
   /* Sertifikat serverdə yoxlanılır (api/cert.php) — kodlar saytın kodunda görünmür */
   function findCert(code, done) {
+    if (window.ELLA_STATIC) return findCertStatic(code, done);
     var xhr = new XMLHttpRequest();
     xhr.open('GET', 'api/cert.php?code=' + encodeURIComponent(norm(code)));
     xhr.timeout = 15000;

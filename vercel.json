@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "rm -rf dist && mkdir -p dist && cp -r assets dist/assets && cp static/*.html static/certs.json dist/",
+  "outputDirectory": "dist",
+  "rewrites": [
+    { "source": "/(.*)\\.php", "destination": "/$1.html" }
+  ]
+}

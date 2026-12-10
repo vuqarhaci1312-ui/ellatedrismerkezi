@@ -263,8 +263,36 @@
   /* ---------- Nəticə ---------- */
   /* Son addımda "Göndər": müraciət serverə (admin panelə) gedir, qəbul olunanda nəticə açılır */
   var sending = false;
+  /* Statik versiyada (PHP yoxdur) müraciət WhatsApp mesajı kimi göndərilir */
+  function waMessage() {
+    var c = courseById(answers.kurs);
+    return 'Salam! ELLA Tədris Mərkəzində kursa yazılmaq istəyirəm.\n' +
+      'Kurs: ' + (c ? c.name : '-') + '\n' +
+      'Ad: ' + answers.ad.trim() + '\n' +
+      'Telefon: ' + answers.telefon.trim() + '\n' +
+      'Yaş: ' + (answers.yas || '-') + '\n' +
+      'Təcrübə: ' + (answers.tecrube || '-') + '\n' +
+      'Dərs vaxtı: ' + (answers.vaxt.join(', ') || '-') + '\n' +
+      'Məqsəd: ' + (answers.meqsed.join(', ') || '-');
+  }
+  function waNumber() {
+    var d = String(D.whatsapp || D.phone || '').replace(/\D/g, '');
+    if (d.charAt(0) === '0') d = '994' + d.slice(1);
+    else if (d.length === 9) d = '994' + d;
+    return d;
+  }
+
   function sendApplication() {
     if (sending || !current) return;
+    if (window.ELLA_STATIC) {
+      var num = waNumber();
+      var url = num ? 'https://wa.me/' + num + '?text=' + encodeURIComponent(waMessage()) : '';
+      if (url) window.open(url, '_blank', 'noopener');
+      showResult(url
+        ? '<span class="qz-status qz-status--ok">WhatsApp-da açılan mesajı göndərin — müraciətiniz bizə çatacaq.</span> <a class="qz-resend" href="' + url + '" target="_blank" rel="noopener">WhatsApp-ı yenidən aç</a>'
+        : '<span class="qz-status">Qeydiyyat üçün bizimlə telefonla əlaqə saxlayın.</span>');
+      return;
+    }
     var btn = current.querySelector('.qz-continue');
     var msg = current.querySelector('.qz-send-msg');
     var c = courseById(answers.kurs);
@@ -297,7 +325,7 @@
     }));
   }
 
-  function showResult() {
+  function showResult(statusHtml) {
     var c = courseById(answers.kurs) || COURSES[0];
     var others = COURSES.filter(function (x) { return x.id !== c.id && x.area === c.area; })
       .concat(COURSES.filter(function (x) { return x.area !== c.area; }));
@@ -316,7 +344,7 @@
     root.innerHTML =
       '<div class="qz-result" role="region" aria-label="Sorğunun nəticəsi">' +
       '<h2 class="qz-result__label" tabindex="-1">💖Nəticəniz hazırdır!💖</h2>' +
-      '<p class="qz-submit-status" aria-live="polite"><span class="qz-status qz-status--ok">✓ Müraciətiniz göndərildi. Tezliklə sizinlə əlaqə saxlayacağıq.</span></p>' +
+      '<p class="qz-submit-status" aria-live="polite">' + (statusHtml || '<span class="qz-status qz-status--ok">✓ Müraciətiniz göndərildi. Tezliklə sizinlə əlaqə saxlayacağıq.</span>') + '</p>' +
       '<p class="qz-result__title"><strong>🌸</strong>' + esc(c.name) + ' - ' + esc(LEVEL[answers.tecrube] || '') + '<strong>🌸</strong></p>' +
       '<div class="qz-result__row">' +
       '<img class="qz-result__img" src="' + c.img + '" alt="' + esc(c.name) + '">' +
