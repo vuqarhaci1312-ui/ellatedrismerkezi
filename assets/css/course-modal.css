@@ -1,0 +1,60 @@
+/* ELLA — kurs / praktika ətraflı məlumat pop-up-ı (Məzunlarımız pop-up-ı ilə eyni dizayn dili) */
+.crs-modal{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:40px;color:#1d1d1f;letter-spacing:-.3px;font-family:inherit}
+.crs-modal[hidden]{display:none}
+.crs-modal__overlay{position:absolute;inset:0;background:rgba(18,18,18,.7);animation:crsFade .3s ease}
+.crs-modal__dialog{position:relative;display:grid;grid-template-columns:1fr 1fr;width:min(1040px,100%);max-height:calc(100vh - 80px);background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.3);animation:crsPop .35s cubic-bezier(.2,.8,.3,1)}
+@keyframes crsFade{from{opacity:0}to{opacity:1}}
+@keyframes crsPop{from{opacity:0;transform:translateY(20px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes crsUp{from{transform:translateY(100%)}to{transform:none}}
+.crs-modal__media{background:#f3f3f3;min-height:0}
+.crs-modal__media img{display:block;width:100%;height:100%;object-fit:cover}
+.crs-modal__body{display:flex;flex-direction:column;padding:56px 48px 32px;overflow-y:auto;background:linear-gradient(114deg,#e2eafb 1.29%,#eff4fc 100%)}
+.crs-modal__badge{align-self:flex-start;margin-top:auto;background:#2447c4;color:#fff;font-size:13px;font-weight:500;padding:6px 14px;border-radius:999px}
+.crs-modal__title{font-size:30px;font-weight:600;letter-spacing:-.8px;line-height:125%;margin:16px 0 14px;color:#1d1d1f}
+.crs-modal__text p{color:#444;font-size:16px;font-weight:300;line-height:160%;margin:0 0 22px}
+.crs-modal__text h3{font-size:16px;font-weight:600;margin:0 0 12px;color:#1d1d1f;letter-spacing:-.3px}
+.crs-modal__text ul{list-style:none;margin:0;padding:0}
+.crs-modal__text li{position:relative;padding:0 0 10px 30px;font-size:15px;line-height:150%}
+.crs-modal__text li:before{content:"";position:absolute;left:0;top:2px;width:20px;height:20px;border-radius:50%;background:#2447c4 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/13px}
+.crs-modal__who{margin:10px 0 0;padding:12px 16px;border-radius:12px;background:rgba(255,255,255,.65);font-size:14px;line-height:150%;color:#444}
+.crs-modal__who:before{content:"Kimlər üçün: ";font-weight:600;color:#1d1d1f}
+.crs-modal__actions{display:flex;flex-wrap:wrap;gap:10px;padding-top:24px}
+.crs-btn{display:inline-flex;align-items:center;justify-content:center;height:50px;padding:0 28px;border-radius:999px;font-size:15px;font-weight:500;text-decoration:none;transition:background-color .2s,color .2s}
+.crs-btn--red{background:#2447c4;color:#fff}
+.crs-btn--red:hover{background:#1b379e;color:#fff}
+.crs-btn--line{border:1px solid #1d1d1f;color:#1d1d1f}
+.crs-btn--line:hover{background:#1d1d1f;color:#fff}
+.crs-modal__nav{display:flex;align-items:center;gap:14px;margin-top:auto;padding-top:28px}
+.crs-modal__count{font-size:14px;color:#6e6e73;min-width:52px;text-align:center}
+.crs-modal__arrow,.crs-modal__close{display:flex;align-items:center;justify-content:center;border:0;cursor:pointer;color:#1d1d1f;padding:0;transition:background-color .2s,color .2s}
+.crs-modal__arrow[hidden]{display:none}
+.crs-modal__arrow{width:44px;height:44px;border-radius:50%;background:#fff}
+.crs-modal__arrow:hover{background:#1d1d1f;color:#fff}
+.crs-modal__arrow svg{width:20px;height:20px}
+.crs-modal__close{position:absolute;top:14px;right:14px;z-index:2;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.9)}
+.crs-modal__close:hover{background:#2447c4;color:#fff}
+.crs-modal__close svg{width:22px;height:22px}
+.crs-modal__media img,.crs-modal__body>*{transition:opacity .18s ease}
+.crs-modal.is-switching .crs-modal__media img,.crs-modal.is-switching .crs-modal__body>*:not(.crs-modal__nav){opacity:0}
+html.crs-noscroll{overflow:hidden}
+.js-crs-open{cursor:pointer}
+
+@media (max-width:989px){
+  .crs-modal__body{padding:44px 32px 26px}
+  .crs-modal__title{font-size:26px}
+}
+@media (max-width:749px){
+  .crs-modal{padding:0;align-items:flex-end}
+  .crs-modal__dialog{grid-template-columns:1fr;max-height:92vh;border-radius:16px 16px 0 0;overflow-y:auto;animation:crsUp .35s cubic-bezier(.2,.8,.3,1)}
+  .crs-modal__media img{aspect-ratio:4/3;height:auto}
+  .crs-modal__body{padding:24px 20px;overflow:visible}
+  .crs-modal__badge{margin-top:0}
+  .crs-modal__title{font-size:22px;margin:14px 0 10px}
+  .crs-modal__text p{font-size:14px;margin-bottom:16px}
+  .crs-modal__text li{font-size:14px}
+  .crs-modal__actions .crs-btn{flex:1;height:46px;padding:0 16px;font-size:14px}
+  .crs-modal__nav{justify-content:center;padding-top:22px}
+}
+@media (prefers-reduced-motion:reduce){
+  .crs-modal__overlay,.crs-modal__dialog{animation:none}
+}

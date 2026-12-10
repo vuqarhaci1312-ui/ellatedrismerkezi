@@ -1,0 +1,26 @@
+# ELLA — Apache / LiteSpeed parametrləri
+DirectoryIndex index.php index.html
+Options -Indexes
+AddDefaultCharset UTF-8
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # Köhnə .html linkləri yeni səhifələrə yönləndir
+  RewriteCond %{REQUEST_URI} ^(.*/)(index|kurs-proqramlari|salonda-praktika|qeydiyyat|hekayemiz|mezunlarimiz|salon)\.html$
+  RewriteRule \.html$ %1%2.php [R=301,L,QSA]
+</IfModule>
+
+# Gizli faylları bağla
+<FilesMatch "^\.|\.(md|py|json|lock|tmp|bak)$">
+  Require all denied
+</FilesMatch>
+
+# Admin paneldən şəkil/video yükləmə limiti (mod_php olan hostinqlər üçün; digərlərində .user.ini işləyir)
+<IfModule mod_php.c>
+  php_value upload_max_filesize 64M
+  php_value post_max_size 70M
+</IfModule>
+<IfModule mod_php7.c>
+  php_value upload_max_filesize 64M
+  php_value post_max_size 70M
+</IfModule>

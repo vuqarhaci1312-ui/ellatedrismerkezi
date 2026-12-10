@@ -1,0 +1,49 @@
+/* ELLA — Qalereya: şəkil və videolar (Məzunlarımız səhifəsinin stilində) */
+.gal-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;list-style:none;margin:0;padding:0}
+.gal-item{animation:gradIn .5s ease both}
+.gal-item[hidden]{display:none}
+.gal-item__btn{position:relative;display:block;width:100%;aspect-ratio:1/1;padding:0;border:0;border-radius:16px;overflow:hidden;background:#f3f3f3;cursor:zoom-in}
+.gal-item[data-type="video"] .gal-item__btn{cursor:pointer}
+.gal-item__btn img,.gal-item__btn video{display:block;width:100%;height:100%;object-fit:cover;transition:transform .8s ease;pointer-events:none}
+.gal-item__btn:hover img,.gal-item__btn:hover video,.gal-item__btn:focus-visible img{transform:scale(1.05)}
+.gal-item__btn:focus-visible{outline:2px solid #2447c4;outline-offset:3px}
+.gal-item__play{position:absolute;left:50%;top:50%;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;background:rgba(255,255,255,.92);color:#1d1d1f;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(0,0,0,.25);transition:transform .25s}
+.gal-item__play svg{width:24px;height:24px;margin-left:3px}
+.gal-item__btn:hover .gal-item__play{transform:scale(1.08)}
+.gal-item__cap{position:absolute;left:0;right:0;bottom:0;padding:34px 16px 14px;background:linear-gradient(0deg,rgba(0,0,0,.6),rgba(0,0,0,0));color:#fff;font-size:14px;line-height:1.35;text-align:left}
+.gal-empty{text-align:center;color:#6e6e73;font-size:16px;padding:40px 0}
+
+/* Böyük baxış */
+.gal-box{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:60px 80px}
+.gal-box[hidden]{display:none}
+.gal-box__overlay{position:absolute;inset:0;background:rgba(10,10,10,.92);animation:gradFade .25s ease}
+.gal-box__dialog{position:relative;display:flex;flex-direction:column;align-items:center;max-width:100%;max-height:100%;animation:gradPop .3s cubic-bezier(.2,.8,.3,1)}
+.gal-box__media{display:flex;align-items:center;justify-content:center;max-width:100%}
+.gal-box__media img{display:block;max-width:min(1200px,100%);max-height:calc(100vh - 150px);width:auto;height:auto;border-radius:12px;object-fit:contain}
+.gal-box__media video{display:block;max-width:min(1100px,100%);max-height:calc(100vh - 150px);border-radius:12px;background:#000}
+.gal-box__media .gal-box__yt{width:min(1100px,calc(100vw - 160px));aspect-ratio:16/9;max-height:calc(100vh - 150px);border:0;border-radius:12px;background:#000}
+.gal-box__cap{margin:14px 0 0;color:#fff;font-size:15px;text-align:center;max-width:700px}
+.gal-box__cap:empty{display:none}
+.gal-box__btn{position:absolute;z-index:2;width:48px;height:48px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background-color .2s}
+.gal-box__btn:hover{background:rgba(255,255,255,.25)}
+.gal-box__btn svg{width:24px;height:24px}
+.gal-box__close{top:16px;right:16px}
+.gal-box__prev{left:16px;top:50%;margin-top:-24px}
+.gal-box__next{right:16px;top:50%;margin-top:-24px}
+.gal-box__btn[hidden]{display:none}
+.gal-box__count{position:absolute;z-index:2;top:28px;left:24px;color:rgba(255,255,255,.75);font-size:14px}
+body.gal-lock{overflow:hidden}
+
+@media (max-width:989px){.gal-grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:749px){
+  .gal-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .gal-item__btn{border-radius:12px}
+  .gal-item__play{width:46px;height:46px;margin:-23px 0 0 -23px}
+  .gal-item__play svg{width:20px;height:20px}
+  .gal-item__cap{font-size:12px;padding:26px 10px 10px}
+  .gal-box{padding:64px 12px 80px}
+  .gal-box__media .gal-box__yt{width:calc(100vw - 24px)}
+  .gal-box__prev,.gal-box__next{top:auto;bottom:16px;margin-top:0}
+  .gal-box__prev{left:calc(50% - 60px)}
+  .gal-box__next{right:calc(50% - 60px)}
+}

@@ -1,0 +1,97 @@
+/* Salon xidmətləri səhifəsi — medicube ambassador səhifəsinin dizayn ölçüləri ilə eyni */
+.welcomeWrapper{background:#fafafa;padding:120px 0 100px}
+.welcomeInner,.applyWrapper{max-width:1200px;margin:auto}
+.applyWrapper{margin:120px auto 0}
+.line{line-height:140%;letter-spacing:-.5px}
+.welcome_tit{color:#000;font-size:50px;font-weight:600;text-align:center}
+.w_tit{color:#000;font-size:24px;font-weight:500}
+.w_desc{color:#333;font-size:18px;padding-top:15px;font-weight:300;line-height:140%}
+.welcome_slide{padding:60px 0}
+.welcome_slide .swiper-wrapper{display:flex;gap:15px;align-items:stretch}
+.welcome_slide .swiper-slide{width:auto;flex:1 1 0%;padding:40px 30px 50px;background:#fff;border-radius:30px;text-align:center;box-sizing:border-box;height:auto;display:flex;flex-direction:column}
+.welcome_slide .swiper-slide .welcome_txt{flex:1 1 0%}
+.welcome_slide .swiper-slide img{width:230px;margin:auto}
+.apply_slide{padding-top:80px}
+.apply_slide .swiper-wrapper{align-items:stretch}
+.apply_slide .swiper-slide{display:flex;align-items:stretch;gap:0;max-height:450px}
+.apply_slide .swiper-slide .apply_txt{flex:1 1 0;min-width:0;display:flex;flex-direction:column;justify-content:center;padding-right:48px;box-sizing:border-box}
+.apply_slide .swiper-slide .a_tit{color:#000;font-size:34px;font-weight:600;letter-spacing:-.5px}
+.apply_slide .swiper-slide .a_desc{color:#000;font-size:20px;font-weight:400;padding-top:18px}
+.apply_slide .swiper-slide .apply_img{flex:1 1 0}
+.apply_slide .swiper-slide .apply_img img{width:100%}
+.apply_tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;background:#f4f4f4;width:63%;margin:auto;border-radius:40px;height:70px;padding:8px}
+.apply_tab_btn{color:#999;font-size:18px;cursor:pointer;border:0;background:none}
+.apply_tab_btn.is-active{background:#fff;color:#000;border-radius:30px;padding:0 20px}
+.register_con{display:flex;justify-content:center;gap:20px}
+.register_con>a{font-size:24px;font-weight:600;text-align:center;border-radius:30px;height:58px;line-height:58px;width:200px}
+.register_con .applyNow{background:#2447c4;color:#fff}
+.register_con .loginNow{border:1px solid #2447c4;color:#2447c4}
+.app_con{text-align:center}
+.app_con .app_txt{color:#000;font-size:30px;line-height:140%;font-weight:500;padding:150px 0 50px}
+.app_img{display:flex;padding-bottom:140px;gap:15px;justify-content:center}
+.app_img>a{width:310px}
+.app_img>a img{width:100%}
+.joinUsWrap{background:#fafafa;padding:140px 0}
+.joinUs_con{max-width:1200px;margin:auto}
+.joinUs_con .join_tit{text-align:center;color:#000;font-size:40px;font-weight:600}
+.join_con{display:flex;align-items:stretch;padding:30px 0 140px}
+.join_con .join_img{width:34%}
+.join_con .join_img img{width:100%;height:100%;object-fit:cover;display:block}
+.join_con .join_txt_wrap{width:66%;background:#fff;display:flex;flex-direction:column;justify-content:center;padding:0 68px;box-sizing:border-box}
+.join_desc{color:#000;font-size:34px;font-weight:500;text-align:center}
+.join_desc img{width:170px;vertical-align:text-top}
+.join_txt_wrap .join_txt{display:flex;align-items:start;gap:14px;padding:42px 0}
+.join_txt_wrap .join_txt+.join_txt{border-top:1px solid #e6e6e6}
+.join_txt_wrap .join_txt .num{color:#2447c4;font-size:20px;font-weight:600;letter-spacing:-.5px;font-style:italic;line-height:130%;margin-top:3px}
+.join_txt_wrap .join_txt .txt{color:#000;font-size:24px;font-weight:400;line-height:130%;letter-spacing:-.5px}
+.loginWrap{position:relative}
+.login_bg{position:relative;z-index:2}
+.login_bg img{width:100%;display:block}
+.login_bg video{display:block}
+.login_bg::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.5);z-index:1;pointer-events:none}
+@media (min-width:769px){
+  .login_bg.desktop_device{display:flex!important;width:100%}
+  .login_bg.desktop_device .pc-visual{flex:0 0 25%;width:25%;height:auto;display:block}
+}
+.loginWrap .login_tit{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:#fff;font-size:50px;font-weight:600;text-transform:uppercase;text-align:center;z-index:3}
+.loginWrap .login_tit>a{font-weight:600;display:block;background:#2447c4;color:#fff;border-radius:30px;text-align:center;font-size:24px;width:200px;margin:30px auto auto;height:58px;line-height:58px;text-transform:none;text-decoration:none}
+@media (max-width:768px){
+  .welcomeWrapper{padding:60px 0 50px}
+  .welcome_slide{margin-left:20px;padding:40px 0 30px}
+  .welcome_slide .swiper-wrapper{gap:0}
+  .welcome_slide.swiper-initialized .swiper-wrapper{display:flex;align-items:stretch}
+  .welcome_slide .swiper-slide{flex:0 0 auto;padding:10px 30px 36px;height:auto;align-self:stretch;display:flex;flex-direction:column}
+  .welcome_slide .swiper-slide img{width:200px}
+  .welcome_tit{font-size:28px}
+  .w_tit{font-size:20px}
+  .w_desc{font-size:14px;padding-top:5px}
+  .register_con{gap:10px;flex-direction:column;width:40%;margin:auto}
+  .register_con>a{font-size:16px;width:160px;height:47px;line-height:47px}
+  .apply_tabs_wrap{display:none}
+  .apply_slide .swiper-wrapper{display:block;padding:0 20px;box-sizing:border-box}
+  .applyWrapper{margin:0 auto}
+  .apply_slide{--apply-slide-height:auto;padding-top:0}
+  .apply_slide .swiper-slide{height:auto;gap:30px;flex-direction:column;padding-top:50px;max-height:none}
+  .apply_slide .swiper-slide .apply_txt{flex:0 0 auto;max-width:none;order:2}
+  .apply_slide .swiper-slide .a_tit{font-size:20px}
+  .apply_slide .swiper-slide .a_desc{font-size:16px;padding-top:6px}
+  .apply_slide .swiper-slide .apply_img img{width:100%}
+  .app_con .app_txt{font-size:18px;padding:80px 0 40px}
+  .app_img{gap:10px;padding-bottom:60px;flex-direction:column}
+  .app_img>a{width:205px;margin:auto}
+  .joinUsWrap{padding:0 0 60px}
+  .join_con{display:block;padding:0 0 60px}
+  .join_con .join_img{width:100%}
+  .joinUs_con .join_tit{padding-top:50px;font-size:24px}
+  .join_con .join_txt_wrap{margin:25px 20px 0;padding:0 20px;width:calc(100% - 40px)}
+  .join_txt_wrap .join_txt{gap:10px;padding:24px 0;align-items:baseline}
+  .join_txt_wrap .join_txt .num{font-size:14px;margin-top:0}
+  .join_txt_wrap .join_txt .txt{font-size:16px}
+  .sub_txt{font-size:13px;padding:10px 0 0 24px}
+  .join_desc{font-size:18px}
+  .join_desc img{width:140px;display:block;margin:15px auto 0}
+  .login_bg video,.login_bg.mobile_device img{height:640px;object-fit:cover}
+  .loginWrap .login_tit{font-size:28px;width:100%}
+  .loginWrap .login_tit>a{width:157px;font-size:20px;margin:20px auto auto;display:block;line-height:52px;height:52px}
+}
+.join_desc img{width:auto;height:33px}

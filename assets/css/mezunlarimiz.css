@@ -1,0 +1,109 @@
+/* ELLA — Məzunlarımız: məzun şəkilləri qalereyası və pop-up (saytın stilində: Inter, #2447c4, #1d1d1f, 16px künclər) */
+.grad{--red:#2447c4;--ink:#1d1d1f;--muted:#6e6e73;color:var(--ink);letter-spacing:-.3px}
+.grad h1,.grad p{margin:0}
+.grad .grad-sub{margin:0 auto}
+.grad ul{list-style:none;margin:0;padding:0}
+
+.grad-gallery-sec{padding:80px 0 120px}
+.grad-head{text-align:center;margin-bottom:40px}
+.grad-title{font-size:32px;font-weight:500;line-height:130%;letter-spacing:-.5px}
+.grad-sub{color:var(--muted);font-size:16px;font-weight:300;line-height:150%;padding-top:12px;max-width:560px;margin:0 auto;text-align:center}
+
+.grad-tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-bottom:40px}
+.grad-tab{height:42px;padding:0 22px;border-radius:999px;border:.8px solid #dedede;background:#fff;color:var(--ink);font:inherit;font-size:14px;cursor:pointer;transition:all .2s}
+.grad-tab:hover{border-color:rgba(36,71,196,.4);color:var(--red)}
+.grad-tab.is-active{background:var(--ink);border-color:var(--ink);color:#fff}
+
+.grad-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.grad-card{animation:gradIn .5s ease both}
+.grad-card[hidden]{display:none}
+@keyframes gradIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.grad-card__btn{position:relative;display:block;width:100%;aspect-ratio:3/4;padding:0;border:0;border-radius:16px;overflow:hidden;background:#f3f3f3;cursor:pointer}
+.grad-card__btn img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+.grad-card__btn:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.55),rgba(0,0,0,0) 45%)}
+.grad-card__btn:hover img,.grad-card__btn:focus-visible img{transform:scale(1.06)}
+.grad-card__btn:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.grad-card__label{position:absolute;left:18px;right:18px;bottom:16px;z-index:1;color:#fff;text-align:left;font-size:13px;line-height:140%}
+.grad-card__label b{display:block;font-size:17px;font-weight:600}
+.grad-empty{text-align:center;color:var(--muted);padding:40px 0}
+
+.grad-btn{display:inline-flex;align-items:center;justify-content:center;height:50px;padding:0 28px;border-radius:999px;font-size:15px;font-weight:500;text-decoration:none;transition:background-color .2s,color .2s}
+.grad-btn--red{background:var(--red);color:#fff}
+.grad-btn--red:hover{background:#1b379e;color:#fff}
+.grad-btn--line{border:1px solid var(--ink);color:var(--ink)}
+.grad-btn--line:hover{background:var(--ink);color:#fff}
+
+/* Pop-up */
+.grad-modal{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:40px;color:#1d1d1f;letter-spacing:-.3px}
+.grad-modal[hidden]{display:none}
+.grad-modal__overlay{position:absolute;inset:0;background:rgba(18,18,18,.7);animation:gradFade .3s ease}
+.grad-modal__dialog{position:relative;display:grid;grid-template-columns:1fr 1fr;width:min(980px,100%);max-height:calc(100vh - 80px);background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.3);animation:gradPop .35s cubic-bezier(.2,.8,.3,1)}
+@keyframes gradFade{from{opacity:0}to{opacity:1}}
+@keyframes gradPop{from{opacity:0;transform:translateY(20px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes gradUp{from{transform:translateY(100%)}to{transform:none}}
+.grad-modal__media{background:#f3f3f3;min-height:0}
+.grad-modal__media img{display:block;width:100%;height:100%;max-height:calc(100vh - 80px);aspect-ratio:3/4;object-fit:cover}
+.grad-modal__body{display:flex;flex-direction:column;padding:56px 48px 32px;overflow-y:auto;background:linear-gradient(114deg,#e2eafb 1.29%,#eff4fc 100%)}
+.grad-modal__badge{align-self:flex-start;background:#2447c4;color:#fff;font-size:13px;font-weight:500;padding:6px 14px;border-radius:999px}
+.grad-modal__title{font-size:30px;font-weight:600;letter-spacing:-.8px;line-height:125%;margin:18px 0 16px;color:#1d1d1f}
+.grad-modal__text p{color:#444;font-size:16px;font-weight:300;line-height:160%;margin:0 0 20px}
+.grad-modal__text ul{list-style:none;margin:0;padding:0}
+.grad-modal__text li{position:relative;padding:0 0 10px 30px;font-size:15px;line-height:150%}
+.grad-modal__text li:before{content:"";position:absolute;left:0;top:2px;width:20px;height:20px;border-radius:50%;background:#2447c4 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/13px}
+.grad-modal__actions{display:flex;flex-wrap:wrap;gap:10px;padding-top:26px}
+.grad-modal .grad-btn{display:inline-flex;align-items:center;justify-content:center;height:50px;padding:0 28px;border-radius:999px;font-size:15px;font-weight:500;text-decoration:none;transition:background-color .2s,color .2s}
+.grad-modal .grad-btn--red{background:#2447c4;color:#fff}
+.grad-modal .grad-btn--red:hover{background:#1b379e}
+.grad-modal .grad-btn--line{border:1px solid #1d1d1f;color:#1d1d1f}
+.grad-modal .grad-btn--line:hover{background:#1d1d1f;color:#fff}
+.grad-modal__nav{display:flex;align-items:center;gap:14px;margin-top:auto;padding-top:30px}
+.grad-modal__count{font-size:14px;color:#6e6e73;min-width:52px;text-align:center}
+.grad-modal__arrow,.grad-modal__close{display:flex;align-items:center;justify-content:center;border:0;cursor:pointer;color:#1d1d1f;padding:0;transition:background-color .2s,color .2s}
+.grad-modal__arrow[hidden]{display:none}
+.grad-modal__arrow{width:44px;height:44px;border-radius:50%;background:#fff}
+.grad-modal__arrow:hover{background:#1d1d1f;color:#fff}
+.grad-modal__arrow svg{width:20px;height:20px}
+.grad-modal__close{position:absolute;top:14px;right:14px;z-index:2;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.9)}
+.grad-modal__close:hover{background:#2447c4;color:#fff}
+.grad-modal__close svg{width:22px;height:22px}
+.grad-modal__media img,.grad-modal__body>*{transition:opacity .18s ease}
+.grad-modal.is-switching .grad-modal__media img,.grad-modal.is-switching .grad-modal__body>*:not(.grad-modal__nav){opacity:0}
+html.grad-noscroll{overflow:hidden}
+
+@media (max-width:989px){
+  .grad-grid{grid-template-columns:repeat(3,1fr)}
+  .grad-modal__body{padding:44px 32px 26px}
+}
+@media (max-width:749px){
+  .grad .page-width{padding-left:20px;padding-right:20px}
+  .grad-gallery-sec{padding:40px 0 80px}
+  .grad-title{font-size:24px}
+  .grad-sub{font-size:14px}
+  .grad-head{margin-bottom:24px}
+  .grad-tabs{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;margin:0 -20px 24px;padding:0 20px;scrollbar-width:none}
+  .grad-tabs::-webkit-scrollbar{display:none}
+  .grad-tab{flex:0 0 auto;height:38px;padding:0 18px;font-size:13px}
+  .grad-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .grad-card__btn{border-radius:12px}
+  .grad-card__label{left:12px;bottom:10px;font-size:11px}
+  .grad-card__label b{font-size:14px}
+  .grad-modal{padding:0;align-items:flex-end}
+  .grad-modal__dialog{grid-template-columns:1fr;max-height:92vh;border-radius:16px 16px 0 0;overflow-y:auto;animation:gradUp .35s cubic-bezier(.2,.8,.3,1)}
+  .grad-modal__media img{aspect-ratio:1/1;max-height:none;object-position:center 25%}
+  .grad-modal__body{padding:24px 20px 24px;overflow:visible}
+  .grad-modal__title{font-size:22px;margin:14px 0 10px}
+  .grad-modal__text p{font-size:14px;margin-bottom:14px}
+  .grad-modal__text li{font-size:14px}
+  .grad-modal__actions .grad-btn{flex:1;height:46px;padding:0 16px;font-size:14px}
+  .grad-modal__nav{justify-content:center;padding-top:22px}
+}
+@media (prefers-reduced-motion:reduce){
+  .grad-card,.grad-modal__overlay,.grad-modal__dialog{animation:none}
+}
+
+/* Mətn blokunu pop-up-da şaquli mərkəzə al, naviqasiya aşağıda qalsın */
+.grad-modal__badge{margin-top:auto}
+.grad-modal__title{margin:16px 0 14px}
+.grad-card__label{display:flex;flex-direction:column;gap:2px}
+.grad-card__label b{line-height:125%}
+@media (max-width:749px){.grad-modal__badge{margin-top:0}}

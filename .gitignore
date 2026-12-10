@@ -1,0 +1,11 @@
+# Gizli / şəxsi məlumatlar — repoya düşməməlidir
+data/admin.json.php
+data/applications.json.php
+data/login_fails.json.php
+data/ratelimit.json.php
+data/.lock
+data/*.tmp
+
+# Admin paneldən yüklənən fayllar (serverdə qalır)
+uploads/*
+!uploads/.htaccess

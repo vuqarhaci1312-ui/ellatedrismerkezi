@@ -1,0 +1,25 @@
+/* Kurs proqramları / Salonda praktika — kolleksiya səhifələri üçün kiçik əlavələr */
+#product-grid > .grid__item[hidden]{display:none!important}
+.card_add_cart_form a.product-variant-submit-button{display:block;text-align:center;text-decoration:none;line-height:16px}
+.card_add_cart_form a.product-variant-submit-button:hover{text-decoration:none;color:#fff}
+.collection-empty{text-align:center;font-size:15px;color:#6e6e73;padding:20px 0 120px}
+.collection-empty[hidden]{display:none}
+.facets__label{cursor:pointer}
+#product-grid .subtitle{display:none}
+#product-grid .stamped-badge{height:20px}
+#product-grid .stamped-badge-caption:before,#product-grid .stamped-badge-caption:after{content:none!important}
+
+/* Sıralama: sayt stilində açılan siyahı */
+.sort-dd{position:relative}
+.sort-dd .select__select{position:absolute!important;opacity:0;pointer-events:none;width:1px;height:1px}
+.sort-dd__btn{display:block;width:100%;min-width:150px;height:21px;padding:0 17.5px 0 0;margin:0;border:0;background:none;cursor:pointer;text-align:left;font:inherit;font-size:14px;line-height:21px;color:rgba(18,18,18,.75);-webkit-appearance:none;appearance:none}
+.sort-dd .icon-caret{pointer-events:none;transition:transform .2s}
+.sort-dd.is-open .icon-caret{transform:rotate(180deg)}
+.sort-dd__list{display:none;position:absolute;top:31px;right:-12px;z-index:3;min-width:220px;margin:0;padding:5px 0;list-style:none;background:#fff;border:.8px solid rgba(18,18,18,.1);box-shadow:0 4px 5px rgba(18,18,18,.05)}
+.sort-dd.is-open .sort-dd__list{display:block}
+.sort-dd__list li{padding:10px 20px;font-size:14px;line-height:18.2px;color:rgba(18,18,18,.75);cursor:pointer;white-space:nowrap}
+.sort-dd__list li:hover,.sort-dd__list li:focus{color:#121212;text-decoration:underline;outline:none}
+.sort-dd__list li.is-active{color:#121212;font-weight:500}
+.mobile-facets__sort .sort-dd__btn{height:45px;line-height:45px;font-size:12px;min-width:122px}
+.mobile-facets__sort .sort-dd__list{top:auto;bottom:46px;right:0}
+.facets__label input,.mobile-facets__checkbox{-webkit-appearance:none;-moz-appearance:none;appearance:none}
