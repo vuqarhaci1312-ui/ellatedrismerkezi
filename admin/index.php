@@ -53,6 +53,9 @@ switch ($p) {
     case 'account':
         require __DIR__ . '/pages/account.php';
         break;
+    case 'images':
+        require __DIR__ . '/pages/images.php';
+        break;
     default:
         $col = collection($p);
         if (!$col) redirect([], ['err', 'Belə bölmə yoxdur.']);

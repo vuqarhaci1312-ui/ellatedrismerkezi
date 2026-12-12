@@ -10,8 +10,8 @@ require __DIR__ . '/inc/sections.php';
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="">
   <title>Salon xidmətləri | ELLA Tədris Mərkəzi</title>
-  <link rel="icon" type="image/png" href="assets/img/favicon.png">
-  <link rel="apple-touch-icon" href="assets/img/favicon.png">
+  <link rel="icon" type="image/png" href="<?= e(site_img('favicon')) ?>">
+  <link rel="apple-touch-icon" href="<?= e(site_img('favicon')) ?>">
   <meta name="description" content="ELLA Tədris Mərkəzi — 2020-ci ildən qadın gözəllik xidmətləri sahəsində. Kosmetologiya, lazer, dırnaq, vizaj, saç, colorstika və qaş-permanent kursları. 1000-dən çox məzun.">
 
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
@@ -35,7 +35,7 @@ require __DIR__ . '/inc/sections.php';
   <link href="assets/css/component-list-menu.css?v=4" rel="stylesheet">
   <link href="assets/css/component-list-social.css?v=4" rel="stylesheet">
   <link href="assets/css/cert-check.css?v=5" rel="stylesheet">
-  <link href="assets/css/site-ux.css?v=6" rel="stylesheet">
+  <link href="assets/css/site-ux.css?v=7" rel="stylesheet">
   <link href="assets/css/salon.css?v=4" rel="stylesheet">
 
   <script src="assets/js/jquery.min.js"></script>
@@ -55,14 +55,11 @@ require __DIR__ . '/inc/sections.php';
           <img src="assets/img/ui/hamburger.svg" alt="Mobil menyu düyməsi"/>
         </div>
 
-        <button type="button" class="Header__CurrencySelector Header__CurrencySelector--mobile" aria-label="Dil">
-          <span class="header_flag" aria-hidden="true"><img src="assets/img/ui/flag-az.svg" alt=""></span>
-        </button>
 
         <h1 class="header__heading" role="heading" aria-level="2">
           <a href="index.php" class="header__heading-link link link--text focus-inset">
             <div class="header__heading-logo-wrapper">
-              <img src="assets/img/ella-logo.png" alt="ELLA Tədris Mərkəzi" width="346" height="375" loading="eager" class="header__heading-logo motion-reduce">
+              <img src="<?= e(site_img('logo')) ?>" alt="ELLA Tədris Mərkəzi" width="346" height="375" loading="eager" class="header__heading-logo motion-reduce">
             </div>
           </a>
         </h1>
@@ -132,10 +129,10 @@ require __DIR__ . '/inc/sections.php';
                       <li>
                         <a href="index.php#kurslar" class="mega-menu__link mega-menu__link--level-2 link mega-menu__link--active">önə çıxan kurslar</a>
                         <ul class="list-unstyled" role="list">
-                          <li><a href="index.php#kurslar" class="mega-menu__link link"><img src="assets/img/menu-1.svg" alt=""><div class="cate_tit">Bütün kurslar <span> 7 peşəkar istiqamət</span></div></a></li>
-                          <li><a href="index.php#kurslar" class="mega-menu__link link"><img src="assets/img/menu-2.svg" alt=""><div class="cate_tit">Kosmetologiya kursu<span>Dəri qulluğu və estetika</span></div></a></li>
-                          <li><a href="index.php#kurslar" class="mega-menu__link link"><img src="assets/img/menu-3.svg" alt=""><div class="cate_tit">Lazer kursu<span> Müasir aparat texnologiyaları</span></div></a></li>
-                          <li><a href="index.php#proqramlar" class="mega-menu__link link"><img src="assets/img/menu-4.svg" alt=""><div class="cate_tit">Vizaj kursu<span>Peşəkar makiyaj sənəti</span></div></a></li>
+                          <li><a href="index.php#kurslar" class="mega-menu__link link"><img src="<?= e(site_img('menu_1')) ?>" alt=""><div class="cate_tit">Bütün kurslar <span> 7 peşəkar istiqamət</span></div></a></li>
+                          <li><a href="index.php#kurslar" class="mega-menu__link link"><img src="<?= e(site_img('menu_2')) ?>" alt=""><div class="cate_tit">Kosmetologiya kursu<span>Dəri qulluğu və estetika</span></div></a></li>
+                          <li><a href="index.php#kurslar" class="mega-menu__link link"><img src="<?= e(site_img('menu_3')) ?>" alt=""><div class="cate_tit">Lazer kursu<span> Müasir aparat texnologiyaları</span></div></a></li>
+                          <li><a href="index.php#proqramlar" class="mega-menu__link link"><img src="<?= e(site_img('menu_4')) ?>" alt=""><div class="cate_tit">Vizaj kursu<span>Peşəkar makiyaj sənəti</span></div></a></li>
                           <ul class="device_list">
                             <li><a href="index.php#kurslar">necə öyrədirik</a></li>
                             <li><a href="index.php#proqramlar">Kursunu seç</a></li>
@@ -188,11 +185,6 @@ require __DIR__ . '/inc/sections.php';
             </ul>
           </nav>
 
-          <div class="Header__CurrencySelector Text--subdued Heading Link Link--primary u-h8 hidden-lap">
-            <div class="Select Select--transparent">
-              <span class="header_flag" aria-hidden="true"><img src="assets/img/ui/flag-az.svg" alt=""></span>
-            </div>
-          </div>
         </div>
 
         <div class="header__icons header__icons--localization header-localization">
@@ -247,10 +239,10 @@ require __DIR__ . '/inc/sections.php';
                 <a href="#">Önə çıxan kurslar</a>
                 <div class="dropdown-child_wrap">
                   <ul class="menu dropdown-child">
-                    <li class="menu-link"><a href="index.php#kurslar"><img src="assets/img/menu-1.svg" alt=""><div class="cate_tit">Bütün kurslar <span> 7 peşəkar istiqamət</span></div></a></li>
-                    <li class="menu-link"><a href="index.php#kurslar"><img src="assets/img/menu-2.svg" alt=""><div class="cate_tit">Kosmetologiya kursu<span> Dəri qulluğu və estetika</span></div></a></li>
-                    <li class="menu-link"><a href="index.php#kurslar"><img src="assets/img/menu-3.svg" alt=""><div class="cate_tit">Lazer kursu<span>Müasir aparat texnologiyaları</span></div></a></li>
-                    <li class="menu-link"><a href="index.php#proqramlar"><img src="assets/img/menu-4.svg" alt=""><div class="cate_tit">Vizaj kursu<span>Peşəkar makiyaj sənəti</span></div></a></li>
+                    <li class="menu-link"><a href="index.php#kurslar"><img src="<?= e(site_img('menu_1')) ?>" alt=""><div class="cate_tit">Bütün kurslar <span> 7 peşəkar istiqamət</span></div></a></li>
+                    <li class="menu-link"><a href="index.php#kurslar"><img src="<?= e(site_img('menu_2')) ?>" alt=""><div class="cate_tit">Kosmetologiya kursu<span> Dəri qulluğu və estetika</span></div></a></li>
+                    <li class="menu-link"><a href="index.php#kurslar"><img src="<?= e(site_img('menu_3')) ?>" alt=""><div class="cate_tit">Lazer kursu<span>Müasir aparat texnologiyaları</span></div></a></li>
+                    <li class="menu-link"><a href="index.php#proqramlar"><img src="<?= e(site_img('menu_4')) ?>" alt=""><div class="cate_tit">Vizaj kursu<span>Peşəkar makiyaj sənəti</span></div></a></li>
                     <ul class="device_list">
                       <li><a href="index.php#kurslar">necə öyrədirik</a></li>
                       <li><a href="qeydiyyat.php">Qeydiyyat</a></li>
@@ -300,21 +292,21 @@ require __DIR__ . '/inc/sections.php';
             <div class="welcome_slide swiper">
                 <div class="swiper_wrapper swiper-wrapper">
                 <div class="swiper-slide">
-                    <img src="assets/img/salon-w1.svg" alt="Peşəkar ustalar">
+                    <img src="<?= e(site_img('salon_w1')) ?>" alt="Peşəkar ustalar">
                     <div class="welcome_txt">
                         <div class="w_tit line">Peşəkar<br>ustalar</div>
                         <div class="w_desc">Hər xidməti illərin təcrübəsinə malik sertifikatlı ELLA mütəxəssisləri göstərir.</div>
                     </div>
                 </div>
                 <div class="swiper-slide">
-                    <img src="assets/img/salon-w2.svg" alt="Keyfiyyətli məhsullar">
+                    <img src="<?= e(site_img('salon_w2')) ?>" alt="Keyfiyyətli məhsullar">
                     <div class="welcome_txt">
                         <div class="w_tit line">Keyfiyyətli<br>məhsullar</div>
                         <div class="w_desc">Yalnız sertifikatlı, dəri üçün təhlükəsiz və keyfiyyəti yoxlanmış məhsullardan istifadə edirik.</div>
                     </div>
                 </div>
                 <div class="swiper-slide">
-                    <img src="assets/img/salon-w3.svg" alt="Steril və təhlükəsiz">
+                    <img src="<?= e(site_img('salon_w3')) ?>" alt="Steril və təhlükəsiz">
                     <div class="welcome_txt">
                         <div class="w_tit line">Steril və<br>təhlükəsiz</div>
                         <div class="w_desc">Bütün alətlər hər müştəridən sonra xüsusi qaydada sterilizasiya olunur.</div>
@@ -348,8 +340,8 @@ require __DIR__ . '/inc/sections.php';
       <div class="joinUs_con">
           <div class="join_tit line desktop_device">Niyə ELLA Salon?</div>
           <div class="join_con">
-            <div class="join_img desktop_device"><img src="assets/img/salon-model.jpg" alt="ELLA salon müştərisi"></div>
-            <div class="join_img mobile_device"><img src="assets/img/salon-model.jpg" alt="ELLA salon müştərisi"></div>
+            <div class="join_img desktop_device"><img src="<?= e(site_img('salon_model')) ?>" alt="ELLA salon müştərisi"></div>
+            <div class="join_img mobile_device"><img src="<?= e(site_img('salon_model')) ?>" alt="ELLA salon müştərisi"></div>
             <div class="join_tit line mobile_device">Niyə ELLA Salon?</div>
             <div class="join_txt_wrap">
                 <div class="join_txt">
@@ -376,19 +368,19 @@ require __DIR__ . '/inc/sections.php';
           </div>
           <div class="join_desc line">
             Gözəlliyiniz peşəkar əllərdə —<br>
-            güvənilən ünvan <img src="assets/img/ella-logo.png" alt="ELLA loqosu" class="join_logo">
+            güvənilən ünvan <img src="<?= e(site_img('logo')) ?>" alt="ELLA loqosu" class="join_logo">
           </div>
         </div>
     </section>
     <section class="loginWrap">
          <div class="login_bg desktop_device">
-              <img src="assets/img/community-1.jpg" class="pc-visual" alt="">
-              <img src="assets/img/community-2.jpg" class="pc-visual" alt="">
-              <img src="assets/img/community-3.jpg" class="pc-visual" alt="">
-              <img src="assets/img/community-5.jpg" class="pc-visual" alt="">
+              <img src="<?= e(site_img('salon_comm_1')) ?>" class="pc-visual" alt="">
+              <img src="<?= e(site_img('salon_comm_2')) ?>" class="pc-visual" alt="">
+              <img src="<?= e(site_img('salon_comm_3')) ?>" class="pc-visual" alt="">
+              <img src="<?= e(site_img('salon_comm_4')) ?>" class="pc-visual" alt="">
          </div>
          <div class="login_bg mobile_device">
-              <img src="assets/img/community-1.jpg" alt="">
+              <img src="<?= e(site_img('salon_comm_1')) ?>" alt="">
          </div>
          <div class="login_tit line">
              Gözəllik vaxtınızı<br>

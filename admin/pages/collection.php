@@ -85,7 +85,7 @@ function build_item(array $col, string $p, array $old, array $list, array &$erro
             $item[$key] = $cur;
         } elseif ($f['type'] === 'video') {
             $cur = (string) ($old[$key] ?? '');
-            $link = post_text($key, 300);
+            $link = empty($f['mp4_only']) ? post_text($key, 300) : '';
             if (!empty($_POST[$key . '__remove'])) { $toDelete[] = $cur; $cur = ''; }
             if ($link !== '') {
                 if (youtube_id($link) === '') $errors[$key] = 'Bu YouTube linki tanınmadı.';

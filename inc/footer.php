@@ -33,7 +33,7 @@ $ft_social = array_filter([
 
       <div class="footer__content-top grid_con">
         <div id="haqqimizda" class="logo flex_inner flex60">
-          <div><img src="assets/img/ella-logo-footer.png" alt="ELLA Tədris Mərkəzi" class="footer_logo" width="558" height="606"/></div>
+          <div><img src="<?= e(site_img('logo_footer')) ?>" alt="ELLA Tədris Mərkəzi" class="footer_logo" width="558" height="606"/></div>
           <p class="ft-about"><?= e(setting('about')) ?></p>
           <ul class="ft-facts" role="list">
             <li><b><?= e(setting('stat_year', '2020')) ?></b><span>ildən salon</span></li>

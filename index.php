@@ -10,8 +10,8 @@ require __DIR__ . '/inc/sections.php';
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="">
   <title>ELLA Tədris Mərkəzi | Gözəllik kursları və salon xidmətləri</title>
-  <link rel="icon" type="image/png" href="assets/img/favicon.png">
-  <link rel="apple-touch-icon" href="assets/img/favicon.png">
+  <link rel="icon" type="image/png" href="<?= e(site_img('favicon')) ?>">
+  <link rel="apple-touch-icon" href="<?= e(site_img('favicon')) ?>">
   <meta name="description" content="ELLA Tədris Mərkəzi — 2020-ci ildən qadın gözəllik xidmətləri sahəsində. Kosmetologiya, lazer, dırnaq, vizaj, saç, colorstika və qaş-permanent kursları. 1000-dən çox məzun.">
 
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
@@ -35,7 +35,7 @@ require __DIR__ . '/inc/sections.php';
   <link href="assets/css/component-list-menu.css?v=4" rel="stylesheet">
   <link href="assets/css/component-list-social.css?v=4" rel="stylesheet">
   <link href="assets/css/cert-check.css?v=5" rel="stylesheet">
-  <link href="assets/css/site-ux.css?v=6" rel="stylesheet">
+  <link href="assets/css/site-ux.css?v=7" rel="stylesheet">
 
   <script src="assets/js/jquery.min.js"></script>
   <script src="assets/js/swiper.js"></script>
@@ -54,14 +54,11 @@ require __DIR__ . '/inc/sections.php';
           <img src="assets/img/ui/hamburger.svg" alt="Mobil menyu düyməsi"/>
         </div>
 
-        <button type="button" class="Header__CurrencySelector Header__CurrencySelector--mobile" aria-label="Dil">
-          <span class="header_flag" aria-hidden="true"><img src="assets/img/ui/flag-az.svg" alt=""></span>
-        </button>
 
         <h1 class="header__heading" role="heading" aria-level="2">
           <a href="index.php" class="header__heading-link link link--text focus-inset">
             <div class="header__heading-logo-wrapper">
-              <img src="assets/img/ella-logo.png" alt="ELLA Tədris Mərkəzi" width="346" height="375" loading="eager" class="header__heading-logo motion-reduce">
+              <img src="<?= e(site_img('logo')) ?>" alt="ELLA Tədris Mərkəzi" width="346" height="375" loading="eager" class="header__heading-logo motion-reduce">
             </div>
           </a>
         </h1>
@@ -131,10 +128,10 @@ require __DIR__ . '/inc/sections.php';
                       <li>
                         <a href="#kurslar" class="mega-menu__link mega-menu__link--level-2 link mega-menu__link--active">önə çıxan kurslar</a>
                         <ul class="list-unstyled" role="list">
-                          <li><a href="#kurslar" class="mega-menu__link link"><img src="assets/img/menu-1.svg" alt=""><div class="cate_tit">Bütün kurslar <span> 7 peşəkar istiqamət</span></div></a></li>
-                          <li><a href="#kurslar" class="mega-menu__link link"><img src="assets/img/menu-2.svg" alt=""><div class="cate_tit">Kosmetologiya kursu<span>Dəri qulluğu və estetika</span></div></a></li>
-                          <li><a href="#kurslar" class="mega-menu__link link"><img src="assets/img/menu-3.svg" alt=""><div class="cate_tit">Lazer kursu<span> Müasir aparat texnologiyaları</span></div></a></li>
-                          <li><a href="#proqramlar" class="mega-menu__link link"><img src="assets/img/menu-4.svg" alt=""><div class="cate_tit">Vizaj kursu<span>Peşəkar makiyaj sənəti</span></div></a></li>
+                          <li><a href="#kurslar" class="mega-menu__link link"><img src="<?= e(site_img('menu_1')) ?>" alt=""><div class="cate_tit">Bütün kurslar <span> 7 peşəkar istiqamət</span></div></a></li>
+                          <li><a href="#kurslar" class="mega-menu__link link"><img src="<?= e(site_img('menu_2')) ?>" alt=""><div class="cate_tit">Kosmetologiya kursu<span>Dəri qulluğu və estetika</span></div></a></li>
+                          <li><a href="#kurslar" class="mega-menu__link link"><img src="<?= e(site_img('menu_3')) ?>" alt=""><div class="cate_tit">Lazer kursu<span> Müasir aparat texnologiyaları</span></div></a></li>
+                          <li><a href="#proqramlar" class="mega-menu__link link"><img src="<?= e(site_img('menu_4')) ?>" alt=""><div class="cate_tit">Vizaj kursu<span>Peşəkar makiyaj sənəti</span></div></a></li>
                           <ul class="device_list">
                             <li><a href="#kurslar">necə öyrədirik</a></li>
                             <li><a href="#proqramlar">Kursunu seç</a></li>
@@ -187,11 +184,6 @@ require __DIR__ . '/inc/sections.php';
             </ul>
           </nav>
 
-          <div class="Header__CurrencySelector Text--subdued Heading Link Link--primary u-h8 hidden-lap">
-            <div class="Select Select--transparent">
-              <span class="header_flag" aria-hidden="true"><img src="assets/img/ui/flag-az.svg" alt=""></span>
-            </div>
-          </div>
         </div>
 
         <div class="header__icons header__icons--localization header-localization">
@@ -246,10 +238,10 @@ require __DIR__ . '/inc/sections.php';
                 <a href="#">Önə çıxan kurslar</a>
                 <div class="dropdown-child_wrap">
                   <ul class="menu dropdown-child">
-                    <li class="menu-link"><a href="#kurslar"><img src="assets/img/menu-1.svg" alt=""><div class="cate_tit">Bütün kurslar <span> 7 peşəkar istiqamət</span></div></a></li>
-                    <li class="menu-link"><a href="#kurslar"><img src="assets/img/menu-2.svg" alt=""><div class="cate_tit">Kosmetologiya kursu<span> Dəri qulluğu və estetika</span></div></a></li>
-                    <li class="menu-link"><a href="#kurslar"><img src="assets/img/menu-3.svg" alt=""><div class="cate_tit">Lazer kursu<span>Müasir aparat texnologiyaları</span></div></a></li>
-                    <li class="menu-link"><a href="#proqramlar"><img src="assets/img/menu-4.svg" alt=""><div class="cate_tit">Vizaj kursu<span>Peşəkar makiyaj sənəti</span></div></a></li>
+                    <li class="menu-link"><a href="#kurslar"><img src="<?= e(site_img('menu_1')) ?>" alt=""><div class="cate_tit">Bütün kurslar <span> 7 peşəkar istiqamət</span></div></a></li>
+                    <li class="menu-link"><a href="#kurslar"><img src="<?= e(site_img('menu_2')) ?>" alt=""><div class="cate_tit">Kosmetologiya kursu<span> Dəri qulluğu və estetika</span></div></a></li>
+                    <li class="menu-link"><a href="#kurslar"><img src="<?= e(site_img('menu_3')) ?>" alt=""><div class="cate_tit">Lazer kursu<span>Müasir aparat texnologiyaları</span></div></a></li>
+                    <li class="menu-link"><a href="#proqramlar"><img src="<?= e(site_img('menu_4')) ?>" alt=""><div class="cate_tit">Vizaj kursu<span>Peşəkar makiyaj sənəti</span></div></a></li>
                     <ul class="device_list">
                       <li><a href="#kurslar">necə öyrədirik</a></li>
                       <li><a href="qeydiyyat.php">Qeydiyyat</a></li>
@@ -312,15 +304,15 @@ require __DIR__ . '/inc/sections.php';
               <div class="pc-slide-icon slide-icon swiper-container" role="navigation" aria-label="Bölmələr">
                 <div class="swiper-wrapper">
                   <div class="swiper-slide"><a href="#kurslar" class="two" aria-label="Bütün kurslar"><span><img class="img-responsive" src="assets/img/ui/menu-tile.svg" alt="bütün kurslar"/></span><div class="txt-con"><p class="sub_tit">bütün kurslar</p></div></a></div>
-                  <div class="swiper-slide"><a href="#kurslar" class="two"><span><img class="img-responsive" src="assets/img/icon-2.webp" alt=""/></span><div class="txt-con"><p class="sub_tit">kosmetologiya</p></div></a></div>
-                  <div class="swiper-slide"><a href="#kurslar" class="two"><span><img class="img-responsive" src="assets/img/icon-3.webp" alt=""/></span><div class="txt-con"><p class="sub_tit">lazer</p></div></a></div>
-                  <div class="swiper-slide"><a href="#proqramlar" class="two"><span><img class="img-responsive" src="assets/img/icon-4.webp" alt=""/></span><div class="txt-con"><p class="sub_tit">dırnaq</p></div></a></div>
-                  <div class="swiper-slide"><a href="#proqramlar" class="two"><span><img class="img-responsive" src="assets/img/icon-5.webp" alt=""/></span><div class="txt-con"><p class="sub_tit">vizaj</p></div></a></div>
-                  <div class="swiper-slide"><a href="#proqramlar" class="two"><span><img class="img-responsive" src="assets/img/icon-6.webp" alt=""/></span><div class="txt-con"><p class="sub_tit">saç</p></div></a></div>
-                  <div class="swiper-slide"><a href="#proqramlar" class="two"><span><img class="img-responsive" src="assets/img/icon-7.webp" alt=""/></span><div class="txt-con"><p class="sub_tit">colorstika</p></div></a></div>
-                  <div class="swiper-slide"><a href="#kurslar" class="two"><span><img class="img-responsive" src="assets/img/icon-8.webp" alt=""/></span><div class="txt-con"><p class="sub_tit">qaş-permanent</p></div></a></div>
-                  <div class="swiper-slide"><a href="#praktika" class="two"><span><img class="img-responsive" src="assets/img/icon-9.webp" alt=""/></span><div class="txt-con"><p class="sub_tit">salon</p></div></a></div>
-                  <div class="swiper-slide"><a href="#praktika" class="two"><span><img class="img-responsive" src="assets/img/icon-10.webp" alt=""/></span><div class="txt-con"><p class="sub_tit">praktika</p></div></a></div>
+                  <div class="swiper-slide"><a href="#kurslar" class="two"><span><img class="img-responsive" src="<?= e(site_img('icon_kosmetologiya')) ?>" alt=""/></span><div class="txt-con"><p class="sub_tit">kosmetologiya</p></div></a></div>
+                  <div class="swiper-slide"><a href="#kurslar" class="two"><span><img class="img-responsive" src="<?= e(site_img('icon_lazer')) ?>" alt=""/></span><div class="txt-con"><p class="sub_tit">lazer</p></div></a></div>
+                  <div class="swiper-slide"><a href="#proqramlar" class="two"><span><img class="img-responsive" src="<?= e(site_img('icon_dirnaq')) ?>" alt=""/></span><div class="txt-con"><p class="sub_tit">dırnaq</p></div></a></div>
+                  <div class="swiper-slide"><a href="#proqramlar" class="two"><span><img class="img-responsive" src="<?= e(site_img('icon_vizaj')) ?>" alt=""/></span><div class="txt-con"><p class="sub_tit">vizaj</p></div></a></div>
+                  <div class="swiper-slide"><a href="#proqramlar" class="two"><span><img class="img-responsive" src="<?= e(site_img('icon_sac')) ?>" alt=""/></span><div class="txt-con"><p class="sub_tit">saç</p></div></a></div>
+                  <div class="swiper-slide"><a href="#proqramlar" class="two"><span><img class="img-responsive" src="<?= e(site_img('icon_colorstika')) ?>" alt=""/></span><div class="txt-con"><p class="sub_tit">colorstika</p></div></a></div>
+                  <div class="swiper-slide"><a href="#kurslar" class="two"><span><img class="img-responsive" src="<?= e(site_img('icon_qas')) ?>" alt=""/></span><div class="txt-con"><p class="sub_tit">qaş-permanent</p></div></a></div>
+                  <div class="swiper-slide"><a href="#praktika" class="two"><span><img class="img-responsive" src="<?= e(site_img('icon_salon')) ?>" alt=""/></span><div class="txt-con"><p class="sub_tit">salon</p></div></a></div>
+                  <div class="swiper-slide"><a href="#praktika" class="two"><span><img class="img-responsive" src="<?= e(site_img('icon_praktika')) ?>" alt=""/></span><div class="txt-con"><p class="sub_tit">praktika</p></div></a></div>
                 </div>
               </div>
             </div>
@@ -340,7 +332,7 @@ require __DIR__ . '/inc/sections.php';
               </p>
             </div>
             <div class="img-slide">
-              <img src="assets/img/trend-fixed.webp" alt="Estetika və dəri kursları">
+              <img src="<?= e(site_img('trend_banner')) ?>" alt="Estetika və dəri kursları">
             </div>
             <a href="qeydiyyat.php" class="view_all go_link">qeydiyyat</a>
           </div>
@@ -353,7 +345,7 @@ require __DIR__ . '/inc/sections.php';
                     Peşəkar <span class="eb_font">kurslar</span></p>
                 </div>
                 <div class="img-slide">
-                  <img src="assets/img/trend-fixed.webp" alt="Estetika və dəri kursları" class="default-img">
+                  <img src="<?= e(site_img('trend_banner')) ?>" alt="Estetika və dəri kursları" class="default-img">
                 </div>
                 <a href="qeydiyyat.php" class="view_all go_link">qeydiyyat</a>
               </div>
@@ -363,9 +355,9 @@ require __DIR__ . '/inc/sections.php';
                   <p class="tit">Kosmetologiya kursu</p>
                 </div>
                 <div class="img-slide">
-                  <img src="assets/img/course-1.webp" alt="Kosmetologiya kursu" class="default-img">
+                  <img src="<?= e(site_img('course_1')) ?>" alt="Kosmetologiya kursu" class="default-img">
                 </div>
-                <img src="assets/img/course-1-hover.webp" alt="Kosmetologiya kursu" class="hover-img">
+                <img src="<?= e(site_img('course_1_hover')) ?>" alt="Kosmetologiya kursu" class="hover-img">
                 <a href="qeydiyyat.php" class="shop_now go_link">qeydiyyat</a>
               </div>
               <div class="swiper-slide">
@@ -374,9 +366,9 @@ require __DIR__ . '/inc/sections.php';
                   <p class="tit">Lazer kursu</p>
                 </div>
                 <div class="img-slide mini">
-                  <img src="assets/img/course-2.webp" alt="Lazer kursu" class="default-img">
+                  <img src="<?= e(site_img('course_2')) ?>" alt="Lazer kursu" class="default-img">
                 </div>
-                <img src="assets/img/course-2-hover.webp" alt="Lazer kursu" class="hover-img">
+                <img src="<?= e(site_img('course_2_hover')) ?>" alt="Lazer kursu" class="hover-img">
                 <a href="qeydiyyat.php" class="shop_now go_link">qeydiyyat</a>
               </div>
               <div class="swiper-slide">
@@ -385,9 +377,9 @@ require __DIR__ . '/inc/sections.php';
                   <p class="tit">Qaş-permanent kursu</p>
                 </div>
                 <div class="img-slide ultra">
-                  <img src="assets/img/course-3.webp" alt="Qaş-permanent kursu" class="default-img">
+                  <img src="<?= e(site_img('course_3')) ?>" alt="Qaş-permanent kursu" class="default-img">
                 </div>
-                <img src="assets/img/course-3-hover.webp" alt="Qaş-permanent kursu" class="hover-img">
+                <img src="<?= e(site_img('course_3_hover')) ?>" alt="Qaş-permanent kursu" class="hover-img">
                 <a href="qeydiyyat.php" class="shop_now go_link">qeydiyyat</a>
               </div>
             </div>
@@ -435,7 +427,7 @@ require __DIR__ . '/inc/sections.php';
               </p>
             </div>
             <div class="img-slide">
-              <img src="assets/img/program-banner.webp" alt="Təlimlərimiz">
+              <img src="<?= e(site_img('program_banner')) ?>" alt="Təlimlərimiz">
             </div>
             <a href="#kurslar" class="view_all go_link">bütün kurslar</a>
           </div>
@@ -449,7 +441,7 @@ require __DIR__ . '/inc/sections.php';
                   </p>
                 </div>
                 <div class="img-slide">
-                  <img src="assets/img/program-banner.webp" alt="Təlimlərimiz">
+                  <img src="<?= e(site_img('program_banner')) ?>" alt="Təlimlərimiz">
                 </div>
                 <a href="#kurslar" class="view_all go_link">bütün kurslar</a>
               </div>
@@ -458,7 +450,7 @@ require __DIR__ . '/inc/sections.php';
                   <p class="sub-tit">Manikür, pedikür və dizayn</p>
                   <p class="tit">Dırnaq kursu</p>
                 </div>
-                <img src="assets/img/program-dirnaq.webp" class="default-img" alt="Dırnaq kursu">
+                <img src="<?= e(site_img('program_dirnaq')) ?>" class="default-img" alt="Dırnaq kursu">
                 <a href="qeydiyyat.php" class="shop_now go_link">qeydiyyat</a>
               </div>
               <div class="swiper-slide">
@@ -466,7 +458,7 @@ require __DIR__ . '/inc/sections.php';
                   <p class="sub-tit">Gündəlik və xüsusi gün makiyajı</p>
                   <p class="tit">Vizaj kursu</p>
                 </div>
-                <img src="assets/img/program-vizaj.webp" class="default-img" alt="Vizaj kursu">
+                <img src="<?= e(site_img('program_vizaj')) ?>" class="default-img" alt="Vizaj kursu">
                 <a href="qeydiyyat.php" class="shop_now go_link">qeydiyyat</a>
               </div>
               <div class="swiper-slide">
@@ -474,7 +466,7 @@ require __DIR__ . '/inc/sections.php';
                   <p class="sub-tit">Kəsim, düzüm və saç qulluğu</p>
                   <p class="tit">Saç kursu</p>
                 </div>
-                <img src="assets/img/program-sac.webp" class="default-img" alt="Saç kursu">
+                <img src="<?= e(site_img('program_sac')) ?>" class="default-img" alt="Saç kursu">
                 <a href="qeydiyyat.php" class="shop_now go_link">qeydiyyat</a>
               </div>
               <div class="swiper-slide">
@@ -482,7 +474,7 @@ require __DIR__ . '/inc/sections.php';
                   <p class="sub-tit">Rəng nəzəriyyəsi və boyama texnikaları</p>
                   <p class="tit">Colorstika kursu</p>
                 </div>
-                <img src="assets/img/program-colorstika.webp" class="default-img" alt="Colorstika kursu">
+                <img src="<?= e(site_img('program_colorstika')) ?>" class="default-img" alt="Colorstika kursu">
                 <a href="qeydiyyat.php" class="shop_now go_link">qeydiyyat</a>
               </div>
               <div class="swiper-slide">
@@ -490,7 +482,7 @@ require __DIR__ . '/inc/sections.php';
                   <p class="sub-tit">2020-ci ildən yüzlərlə xanımın etimadı</p>
                   <p class="tit">Salon xidmətləri</p>
                 </div>
-                <img src="assets/img/program-salon.webp" class="default-img" alt="Salon xidmətləri">
+                <img src="<?= e(site_img('program_salon')) ?>" class="default-img" alt="Salon xidmətləri">
                 <a href="#elaqe" class="shop_now go_link">əlaqə</a>
               </div>
             </div>

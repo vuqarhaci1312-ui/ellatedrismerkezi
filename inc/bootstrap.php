@@ -220,3 +220,5 @@ function rate_limited(string $bucket, int $max, int $window): bool
     });
     return $limited;
 }
+
+require __DIR__ . '/site_images.php';

@@ -126,3 +126,8 @@ html.sx-drawer-open,html.sx-drawer-open body{overflow:hidden}
   .footer .ft-map__info{flex:none}
   .footer .ft-map__frame{height:220px}
 }
+
+/* Ana səhifə slaydında video (admin paneldən) */
+.main-video-wrap .right-side video.hero-video{display:block;width:100%;object-fit:cover;background:#f3f3f3}
+.main-video-wrap .right-side video.desktop_device{aspect-ratio:2280/1360;height:auto}
+.main-video-wrap .right-side video.mobile_device{aspect-ratio:375/447;height:auto}

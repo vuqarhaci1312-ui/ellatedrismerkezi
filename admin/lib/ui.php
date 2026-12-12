@@ -2,7 +2,7 @@
 /* Admin: səhifə şablonu, ikonlar, mesajlar və forma sahələri */
 if (!defined('ELLA_ADMIN')) { http_response_code(404); exit; }
 
-const ADMIN_ASSET_V = '1';
+const ADMIN_ASSET_V = '3';
 
 function icon(string $name, string $cls = 'ic'): string
 {
@@ -93,6 +93,9 @@ function nav_items(): array
             'categories' => ['Kateqoriya kartları', 'image'],
             'announcements' => ['Elan zolağı', 'megaphone'],
         ],
+        'Bütün sayt' => [
+            'images' => ['Saytın şəkilləri', 'image'],
+        ],
         'Salon və sayt' => [
             'gallery' => ['Qalereya', 'image'],
             'salon' => ['Salon xidmətləri', 'heart'],
@@ -166,7 +169,7 @@ function auth_page_start(string $title): void
 </head>
 <body class="auth">
   <main class="auth__box">
-    <img class="auth__logo" src="../assets/img/ella-logo.png" alt="ELLA Tədris Mərkəzi" width="86" height="93">
+    <img class="auth__logo" src="<?= e(site_img('logo', '../')) ?>" alt="ELLA Tədris Mərkəzi" width="86" height="93">
 <?= flash_html() ?>
 <?php
 }
@@ -237,13 +240,14 @@ function field_html(string $key, array $f, $value, array $errors): string
         case 'video':
             $v = (string) $value;
             $isFile = is_local_media($v);
-            $in = '<input id="' . $id . '" name="' . $key . '" type="url" inputmode="url" placeholder="YouTube linki: https://www.youtube.com/..." value="' . e($isFile ? '' : $v) . '"' . $aria . '>'
-                . '<div class="up up--video"><span class="or">və ya</span>'
+            $mp4 = !empty($f['mp4_only']);
+            $in = ($mp4 ? '' : '<input id="' . $id . '" name="' . $key . '" type="url" inputmode="url" placeholder="YouTube linki: https://www.youtube.com/..." value="' . e($isFile ? '' : $v) . '"' . $aria . '>')
+                . '<div class="up up--video">' . ($mp4 ? '' : '<span class="or">və ya</span>')
                 . '<label class="up__btn btn btn--ghost">' . icon('play') . '<span>MP4 video yükləyin</span>'
                 . '<input type="file" name="' . $key . '__file" accept="video/mp4,video/webm"></label><span class="up__name" data-upload-name></span></div>';
             if ($isFile) $in .= '<p class="fl__cur">Hazırkı video: <a href="' . e(media_url($v, '../')) . '" target="_blank" rel="noopener">' . e(basename($v)) . '</a> <label class="chk"><input type="checkbox" name="' . $key . '__remove" value="1"> Videonu sil</label></p>';
             $limit = server_upload_limit();
-            if ($limit) $help .= '<p class="fl__help">Server ən çox ' . e(mb_label($limit)) . ' fayl qəbul edir. Böyük videolar üçün YouTube linki daha rahatdır.</p>';
+            if ($limit) $help .= '<p class="fl__help">Server ən çox ' . e(mb_label($limit)) . ' fayl qəbul edir.' . ($mp4 ? '' : ' Böyük videolar üçün YouTube linki daha rahatdır.') . '</p>';
             break;
         default:
             $dl = '';

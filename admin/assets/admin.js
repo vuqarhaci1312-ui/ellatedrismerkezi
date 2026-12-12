@@ -135,3 +135,17 @@
     btn.querySelector('span').textContent = 'Yüklənir…';
   });
 })();
+
+/* "Saytın şəkilləri": şəkil seçilən kimi yüklə; dəyişdirilən yerə sürüşdür */
+(function () {
+  Array.prototype.forEach.call(document.querySelectorAll('input[data-autosubmit]'), function (inp) {
+    inp.addEventListener('change', function () {
+      if (!inp.files || !inp.files.length) return;
+      var btn = inp.closest('label');
+      if (btn) { btn.classList.add('is-busy'); var sp = btn.querySelector('span'); if (sp) sp.textContent = 'Yüklənir…'; }
+      inp.form.submit();
+    });
+  });
+  var m = /[?&]p=images.*[?&]m=([a-z0-9_]+)/.exec(location.search);
+  if (m) { var el = document.getElementById('img-' + m[1]); if (el) el.scrollIntoView({ block: 'center' }); }
+})();

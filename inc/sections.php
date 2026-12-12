@@ -11,6 +11,16 @@ function render_hero(): void
         $alt = e(str_replace("\n", ' ', $h['title'] ?? ''));
         $focus = (int) ($h['focus'] ?? 50);
         $btn = trim((string) ($h['button'] ?? ''));
+        $vid = (string) ($h['video'] ?? '');
+        $pos = 'object-position:' . max(0, min(100, $focus)) . '% center';
+        if ($vid !== '' && is_local_media($vid)) {
+            $v = e(media_url($vid));
+            $media = '<video src="' . $v . '" poster="' . $img . '" class="desktop_device hero-video" autoplay muted loop playsinline preload="metadata" aria-label="' . $alt . '"></video>
+                <video src="' . $v . '" poster="' . $img . '" class="mobile_device hero-video" autoplay muted loop playsinline preload="metadata" aria-label="' . $alt . '" style="' . $pos . '"></video>';
+        } else {
+            $media = '<img src="' . $img . '" class="desktop_device" alt="' . $alt . '">
+                <img src="' . $img . '" class="mobile_device" alt="' . $alt . '" style="' . $pos . '">';
+        }
         echo '
             <div class="swiper-slide">
               <div class="txt-con">
@@ -20,8 +30,7 @@ function render_hero(): void
                 <p class="go_link"><a href="' . e(safe_link($h['link'] ?? '', 'qeydiyyat.php')) . '" class="video_link">' . e($btn) . '</a></p>' : '') . '
               </div>
               <div class="right-side">
-                <img src="' . $img . '" class="desktop_device" alt="' . $alt . '">
-                <img src="' . $img . '" class="mobile_device" alt="' . $alt . '" style="object-position:' . max(0, min(100, $focus)) . '% center">
+                ' . $media . '
               </div>
             </div>';
     }

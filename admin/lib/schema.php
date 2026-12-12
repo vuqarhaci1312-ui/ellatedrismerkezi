@@ -116,6 +116,8 @@ function collections(): array
                     'help' => 'Boş qalsa düymə göstərilmir.'],
                 'link' => ['type' => 'select', 'label' => 'Düymə hara aparsın', 'options' => 'link_options', 'half' => true],
                 'image' => ['type' => 'image', 'label' => 'Şəkil', 'required' => true, 'help' => 'Üfüqi şəkil — tövsiyə: 1625×968 px.'],
+                'video' => ['type' => 'video', 'label' => 'Video (istəyə görə)', 'mp4_only' => true,
+                    'help' => 'MP4 video yükləsəniz, şəklin yerində səssiz, dövri video oynayacaq (şəkil video yüklənənə qədər görünür). Qısa (10–20 saniyəlik) və yüngül video seçin.'],
                 'focus' => ['type' => 'select', 'label' => 'Telefonda şəklin hansı hissəsi görünsün', 'default' => '50',
                     'options' => ['10' => 'Sol tərəf', '28' => 'Sol-orta', '50' => 'Orta', '72' => 'Sağ-orta', '90' => 'Sağ tərəf'],
                     'help' => 'Telefonda şəkil daralır — üzün/əsas hissənin göründüyü tərəfi seçin.'],

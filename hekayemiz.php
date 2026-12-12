@@ -9,8 +9,8 @@ require __DIR__ . '/inc/bootstrap.php';
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="">
   <title>Bizim hekayəmiz | ELLA Tədris Mərkəzi</title>
-  <link rel="icon" type="image/png" href="assets/img/favicon.png">
-  <link rel="apple-touch-icon" href="assets/img/favicon.png">
+  <link rel="icon" type="image/png" href="<?= e(site_img('favicon')) ?>">
+  <link rel="apple-touch-icon" href="<?= e(site_img('favicon')) ?>">
   <meta name="description" content="ELLA Tədris Mərkəzi — 2020-ci ildən qadın gözəllik xidmətləri sahəsində. Kosmetologiya, lazer, dırnaq, vizaj, saç, colorstika və qaş-permanent kursları. 1000-dən çox məzun.">
 
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
@@ -34,7 +34,7 @@ require __DIR__ . '/inc/bootstrap.php';
   <link href="assets/css/component-list-menu.css?v=4" rel="stylesheet">
   <link href="assets/css/component-list-social.css?v=4" rel="stylesheet">
   <link href="assets/css/cert-check.css?v=5" rel="stylesheet">
-  <link href="assets/css/site-ux.css?v=6" rel="stylesheet">
+  <link href="assets/css/site-ux.css?v=7" rel="stylesheet">
   <link href="assets/css/hekayemiz.css?v=6" rel="stylesheet">
 
   <script src="assets/js/jquery.min.js"></script>
@@ -54,14 +54,11 @@ require __DIR__ . '/inc/bootstrap.php';
           <img src="assets/img/ui/hamburger.svg" alt="Mobil menyu düyməsi"/>
         </div>
 
-        <button type="button" class="Header__CurrencySelector Header__CurrencySelector--mobile" aria-label="Dil">
-          <span class="header_flag" aria-hidden="true"><img src="assets/img/ui/flag-az.svg" alt=""></span>
-        </button>
 
         <h1 class="header__heading" role="heading" aria-level="2">
           <a href="index.php" class="header__heading-link link link--text focus-inset">
             <div class="header__heading-logo-wrapper">
-              <img src="assets/img/ella-logo.png" alt="ELLA Tədris Mərkəzi" width="346" height="375" loading="eager" class="header__heading-logo motion-reduce">
+              <img src="<?= e(site_img('logo')) ?>" alt="ELLA Tədris Mərkəzi" width="346" height="375" loading="eager" class="header__heading-logo motion-reduce">
             </div>
           </a>
         </h1>
@@ -131,10 +128,10 @@ require __DIR__ . '/inc/bootstrap.php';
                       <li>
                         <a href="index.php#kurslar" class="mega-menu__link mega-menu__link--level-2 link mega-menu__link--active">önə çıxan kurslar</a>
                         <ul class="list-unstyled" role="list">
-                          <li><a href="index.php#kurslar" class="mega-menu__link link"><img src="assets/img/menu-1.svg" alt=""><div class="cate_tit">Bütün kurslar <span> 7 peşəkar istiqamət</span></div></a></li>
-                          <li><a href="index.php#kurslar" class="mega-menu__link link"><img src="assets/img/menu-2.svg" alt=""><div class="cate_tit">Kosmetologiya kursu<span>Dəri qulluğu və estetika</span></div></a></li>
-                          <li><a href="index.php#kurslar" class="mega-menu__link link"><img src="assets/img/menu-3.svg" alt=""><div class="cate_tit">Lazer kursu<span> Müasir aparat texnologiyaları</span></div></a></li>
-                          <li><a href="index.php#proqramlar" class="mega-menu__link link"><img src="assets/img/menu-4.svg" alt=""><div class="cate_tit">Vizaj kursu<span>Peşəkar makiyaj sənəti</span></div></a></li>
+                          <li><a href="index.php#kurslar" class="mega-menu__link link"><img src="<?= e(site_img('menu_1')) ?>" alt=""><div class="cate_tit">Bütün kurslar <span> 7 peşəkar istiqamət</span></div></a></li>
+                          <li><a href="index.php#kurslar" class="mega-menu__link link"><img src="<?= e(site_img('menu_2')) ?>" alt=""><div class="cate_tit">Kosmetologiya kursu<span>Dəri qulluğu və estetika</span></div></a></li>
+                          <li><a href="index.php#kurslar" class="mega-menu__link link"><img src="<?= e(site_img('menu_3')) ?>" alt=""><div class="cate_tit">Lazer kursu<span> Müasir aparat texnologiyaları</span></div></a></li>
+                          <li><a href="index.php#proqramlar" class="mega-menu__link link"><img src="<?= e(site_img('menu_4')) ?>" alt=""><div class="cate_tit">Vizaj kursu<span>Peşəkar makiyaj sənəti</span></div></a></li>
                           <ul class="device_list">
                             <li><a href="index.php#kurslar">necə öyrədirik</a></li>
                             <li><a href="index.php#proqramlar">Kursunu seç</a></li>
@@ -187,11 +184,6 @@ require __DIR__ . '/inc/bootstrap.php';
             </ul>
           </nav>
 
-          <div class="Header__CurrencySelector Text--subdued Heading Link Link--primary u-h8 hidden-lap">
-            <div class="Select Select--transparent">
-              <span class="header_flag" aria-hidden="true"><img src="assets/img/ui/flag-az.svg" alt=""></span>
-            </div>
-          </div>
         </div>
 
         <div class="header__icons header__icons--localization header-localization">
@@ -246,10 +238,10 @@ require __DIR__ . '/inc/bootstrap.php';
                 <a href="#">Önə çıxan kurslar</a>
                 <div class="dropdown-child_wrap">
                   <ul class="menu dropdown-child">
-                    <li class="menu-link"><a href="index.php#kurslar"><img src="assets/img/menu-1.svg" alt=""><div class="cate_tit">Bütün kurslar <span> 7 peşəkar istiqamət</span></div></a></li>
-                    <li class="menu-link"><a href="index.php#kurslar"><img src="assets/img/menu-2.svg" alt=""><div class="cate_tit">Kosmetologiya kursu<span> Dəri qulluğu və estetika</span></div></a></li>
-                    <li class="menu-link"><a href="index.php#kurslar"><img src="assets/img/menu-3.svg" alt=""><div class="cate_tit">Lazer kursu<span>Müasir aparat texnologiyaları</span></div></a></li>
-                    <li class="menu-link"><a href="index.php#proqramlar"><img src="assets/img/menu-4.svg" alt=""><div class="cate_tit">Vizaj kursu<span>Peşəkar makiyaj sənəti</span></div></a></li>
+                    <li class="menu-link"><a href="index.php#kurslar"><img src="<?= e(site_img('menu_1')) ?>" alt=""><div class="cate_tit">Bütün kurslar <span> 7 peşəkar istiqamət</span></div></a></li>
+                    <li class="menu-link"><a href="index.php#kurslar"><img src="<?= e(site_img('menu_2')) ?>" alt=""><div class="cate_tit">Kosmetologiya kursu<span> Dəri qulluğu və estetika</span></div></a></li>
+                    <li class="menu-link"><a href="index.php#kurslar"><img src="<?= e(site_img('menu_3')) ?>" alt=""><div class="cate_tit">Lazer kursu<span>Müasir aparat texnologiyaları</span></div></a></li>
+                    <li class="menu-link"><a href="index.php#proqramlar"><img src="<?= e(site_img('menu_4')) ?>" alt=""><div class="cate_tit">Vizaj kursu<span>Peşəkar makiyaj sənəti</span></div></a></li>
                     <ul class="device_list">
                       <li><a href="index.php#kurslar">necə öyrədirik</a></li>
                       <li><a href="qeydiyyat.php">Qeydiyyat</a></li>
@@ -373,22 +365,22 @@ require __DIR__ . '/inc/bootstrap.php';
             </div>
           </div>
           <div class="prd_visual" aria-hidden="true">
-            <img src="assets/img/kurs-1.jpg" alt="" class="active">
-            <img src="assets/img/kurs-4.jpg" alt="">
-            <img src="assets/img/kurs-3.jpg" alt="">
-            <img src="assets/img/kurs-5.jpg" alt="">
+            <img src="<?= e(site_img('story_slide_1')) ?>" alt="" class="active">
+            <img src="<?= e(site_img('story_slide_2')) ?>" alt="">
+            <img src="<?= e(site_img('story_slide_3')) ?>" alt="">
+            <img src="<?= e(site_img('story_slide_4')) ?>" alt="">
           </div>
           <div class="prd_wrap">
-            <div class="prd_item active" role="button" tabindex="0" data-bg="assets/img/bs-area-1.jpg">
+            <div class="prd_item active" role="button" tabindex="0" data-bg="<?= e(site_img('story_area_1')) ?>">
               <div class="prd_tit">Kosmetologiya və lazer</div>
             </div>
-            <div class="prd_item" role="button" tabindex="0" data-bg="assets/img/bs-area-2.jpg">
+            <div class="prd_item" role="button" tabindex="0" data-bg="<?= e(site_img('story_area_2')) ?>">
               <div class="prd_tit">Vizaj və qaş-permanent</div>
             </div>
-            <div class="prd_item" role="button" tabindex="0" data-bg="assets/img/bs-area-3.jpg">
+            <div class="prd_item" role="button" tabindex="0" data-bg="<?= e(site_img('story_area_3')) ?>">
               <div class="prd_tit">Dırnaq dizaynı</div>
             </div>
-            <div class="prd_item" role="button" tabindex="0" data-bg="assets/img/bs-area-4.jpg">
+            <div class="prd_item" role="button" tabindex="0" data-bg="<?= e(site_img('story_area_4')) ?>">
               <div class="prd_tit">Saç və colorstika</div>
             </div>
           </div>
@@ -418,7 +410,7 @@ require __DIR__ . '/inc/bootstrap.php';
         <div class="full_video_wrap">
           <div class="dim_overlay"></div>
           <div class="video_wrap">
-            <img class="full_video" src="assets/img/bs-wide.jpg" alt="Müasir gözəllik salonunun interyeri">
+            <img class="full_video" src="<?= e(site_img('story_wide')) ?>" alt="Müasir gözəllik salonunun interyeri">
           </div>
         </div>
         <div class="video_txt">
@@ -441,7 +433,7 @@ require __DIR__ . '/inc/bootstrap.php';
             </div>
           </div>
           <div class="tech_gif">
-            <div class="tech_bg tech_bg1" role="img" aria-label="Kosmetoloq aparatla üz proseduru edir"></div>
+            <div class="tech_bg tech_bg1" style="background-image:url('<?= e(site_img('story_tech_1')) ?>')" role="img" aria-label="Kosmetoloq aparatla üz proseduru edir"></div>
             <div class="tech_txt_wrap">
               <h3 class="tech_tit fontStyle_1">Tədris metodumuz</h3>
               <div class="tech_desc fontStyle_1">
@@ -452,7 +444,7 @@ require __DIR__ . '/inc/bootstrap.php';
                 salon şəraitində tətbiq edirlər.
               </div>
             </div>
-            <div class="tech_bg tech_bg2" role="img" aria-label="Saç ustasının alətləri"></div>
+            <div class="tech_bg tech_bg2" style="background-image:url('<?= e(site_img('story_tech_2')) ?>')" role="img" aria-label="Saç ustasının alətləri"></div>
             <div class="tech_txt_wrap">
               <h3 class="tech_tit">Gigiyena və təhlükəsizlik</h3>
               <div class="tech_desc tech_line">
@@ -479,7 +471,7 @@ require __DIR__ . '/inc/bootstrap.php';
           </div>
           <div class="comments_wrap desktop_device2">
             <div class="com_flex flex1">
-              <div class="people"><img src="assets/img/bs-people-1.jpg" alt="Makiyajlı qadın portreti" loading="lazy"></div>
+              <div class="people"><img src="<?= e(site_img('story_people_1')) ?>" alt="Makiyajlı qadın portreti" loading="lazy"></div>
               <div class="comment comment1">
                 <div class="sirJohn_com fontStyle_1">
                   “Bizim üçün əsas məqsəd sertifikat vermək deyil — tələbənin kursdan sonra öz işini inamla görə bilməsidir.”
@@ -496,7 +488,7 @@ require __DIR__ . '/inc/bootstrap.php';
                 <p class="fontStyle_1">- Tədris prinsipimiz</p>
                 <span class="fontStyle_1">Nəzəriyyə + praktika</span>
               </div>
-              <div class="people"><img src="assets/img/bs-people-2.jpg" alt="Gözəllik məhsulu tutan qadın" loading="lazy"></div>
+              <div class="people"><img src="<?= e(site_img('story_people_2')) ?>" alt="Gözəllik məhsulu tutan qadın" loading="lazy"></div>
               <div class="comment comment3">
                 “Kurs bitəndən sonra da yanınızdayıq: suallarınız üçün mentor dəstəyi davam edir.”
                 <p class="fontStyle_1">- Məzun dəstəyi</p>
@@ -508,7 +500,7 @@ require __DIR__ . '/inc/bootstrap.php';
                 <div class="delay_txt delay1">Təcrübə ilə öyrədilir.</div>
                 <div class="delay_txt delay2">Nəticə ilə təsdiqlənir.</div>
               </div>
-              <div class="people"><img src="assets/img/bs-people-3.jpg" alt="Dodaq makiyajı" loading="lazy"></div>
+              <div class="people"><img src="<?= e(site_img('story_people_3')) ?>" alt="Dodaq makiyajı" loading="lazy"></div>
             </div>
           </div>
           <div class="comments_wrap mobile_device2">
